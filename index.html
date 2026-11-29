@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -76,7 +76,11 @@
 
 
 
+     
       let deck = ["2H", "3H", "4H", "5H", "6H", "7H", "8H", "9H", "10H", "JH", "QH", "KH", "AH", "2S", "3S", "4S", "5S", "6S", "7S", "8S", "9S", "10S", "JS", "QS", "KS", "AS", "2C", "3C", "4C", "5C", "6C", "7C", "8C", "9C", "10C", "JC", "QC", "KC", "AC", "2D", "3D", "4D", "5D", "6D", "7D", "8D", "9D", "10D", "JD", "QD", "KD", "AD", "Joker1", "Joker2"];
+      for(let i = 0;i < deck.length;i++){//chache all pictures
+          let loadDeck = card(deck[i]);
+      }
       let value = [ // the vlaues/ how good  of the cards the more vlaue lower index
         "Joker", "10", "7", "2", "A", "K", "Q", "J", "9", "8", "6", "5", "4", "3"
       ];
@@ -158,12 +162,50 @@
       YHC2.src = card(YHandCards[5]);
       YHC3.src = card(YHandCards[6]);
       YHC4.src = card(YHandCards[7]);
-      let cardToSwap;// keeping track of the lsected card when picking the bottms
+      
+          
+      
+      let cardToSwap = "";// keeping track of the lsected card when picking the bottms
+      let cardToSwapID = "";
+     //   console.log(cardToSwapID);
       function swap(event){
-          cardToSwap = event.target.id;
-          console.log(cardToSwap);
-          
-          
+         // event.target.style.filter = "brightness(77%)";
+         //    let selectedCard = event.target.src
+          let selectedCard = event.target.src.slice(-6,-4);
+          if(cardToSwap === ""){
+
+            // event.target.src = cardToSwap;
+            event.target.style.filter = "brightness(77%)";
+            cardToSwap = selectedCard;
+            cardToSwapID = document.getElementById(event.target.id);
+          }else{
+            cardToSwapID.style.filter = "brightness(100%)";
+console.log(YHandCards.indexOf(cardToSwap));
+console.log(YHandCards.indexOf(selectedCard));
+cardToSwap = YHandCards.indexOf(cardToSwap);
+selectedCard = YHandCards.indexOf(selectedCard);
+
+[
+    YHandCards[cardToSwap],
+    YHandCards[selectedCard]
+    ] = [
+        YHandCards[selectedCard],
+        YHandCards[cardToSwap]
+        ];
+                             console.log(cardToSwap);
+           cardToSwap = "";
+
+          }
+       //   console.log(cardToSwap);
+               YFC1.src = card(YHandCards[0]); 
+      YFC2.src = card(YHandCards[1]); 
+      YFC3.src = card(YHandCards[2]);
+      YFC4.src = card(YHandCards[3]);
+      YHC1.src = card(YHandCards[4]);
+      YHC2.src = card(YHandCards[5]);
+      YHC3.src = card(YHandCards[6]);
+      YHC4.src = card(YHandCards[7]);
+          console.log(YHandCards);
       }
       YC.forEach((clickedCard) => {
           clickedCard.addEventListener("click",swap);
