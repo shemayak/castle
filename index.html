@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>castle-the card game</title>
   </head>
+
   <body>
     <!--the next links are the link fro the back card img-->
     <div id="allOC">
@@ -28,6 +30,7 @@
         <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="YHC4" class="YHC">
       </div>
     </div>
+    <button id="startG">start game </button>
     <style>
       #allOC,
       #allYC {
@@ -53,6 +56,13 @@
         top: 30vh;
         left: calc(50vw - (12.5vw / 2));
       }
+
+      #startG {
+        width: 20vw;
+        position: absolute;
+        top: 50vh;
+        left: calc(50vw - (20vw / 2));
+      }
     </style>
     <script type="module">
       import shuffle from 'https://esm.sh/lodash.shuffle';
@@ -73,13 +83,12 @@
       const YHC3 = document.querySelector("#YHC3");
       const YHC4 = document.querySelector("#YHC4");
       const YC = document.querySelectorAll(".YHC, .YFC");
-
-
-
-     
+      const YFC = document.querySelectorAll(".YFC");
+      const YHC = document.querySelectorAll(".YHC");
+      const startG = document.querySelector("#startG");
       let deck = ["2H", "3H", "4H", "5H", "6H", "7H", "8H", "9H", "10H", "JH", "QH", "KH", "AH", "2S", "3S", "4S", "5S", "6S", "7S", "8S", "9S", "10S", "JS", "QS", "KS", "AS", "2C", "3C", "4C", "5C", "6C", "7C", "8C", "9C", "10C", "JC", "QC", "KC", "AC", "2D", "3D", "4D", "5D", "6D", "7D", "8D", "9D", "10D", "JD", "QD", "KD", "AD", "Joker1", "Joker2"];
-      for(let i = 0;i < deck.length;i++){//chache all pictures
-          let loadDeck = card(deck[i]);
+      for (let i = 0; i < deck.length; i++) { //chache all pictures
+        let loadDeck = card(deck[i]);
       }
       let value = [ // the vlaues/ how good  of the cards the more vlaue lower index
         "Joker", "10", "7", "2", "A", "K", "Q", "J", "9", "8", "6", "5", "4", "3"
@@ -112,7 +121,8 @@
       for (let checkingCard = 0; checkingCard < 8; checkingCard++) { // the card im seeeing should be placed b/f the target card
         for (let targetCard = 0; targetCard < checkingCard; targetCard++) { //the card. that im making sure isnt in a higher postion then checkingCard
           if (value.indexOf(OHandCards[checkingCard].slice(0, -1)) // divde by 4 and add r so every 4 iratTions checks4,5,6,7 card (0indexed)
-            < value.indexOf(OHandCards[targetCard].slice(0, -1))) {
+            <
+            value.indexOf(OHandCards[targetCard].slice(0, -1))) {
             OHandCards.unshift(OHandCards.splice(checkingCard, 1)[0]);
             checkingCard = 0;
             //console.log(OHandCards);
@@ -135,23 +145,24 @@
       for (let i = 0; i < 4; i++) {
         Ybottoms[i] = deck.shift(); // oponent picking from deck
       }
-
+ let YfloorCards= [];
       function sortYhand() {
         for (let checkingCard = 0; checkingCard < YHandCards.length; checkingCard++) { // the card im seeeing should be placed b/f the target card
           for (let targetCard = 0; targetCard < checkingCard; targetCard++) { //the card. that im making sure isnt in a higher postion then checkingCard
             if (value.indexOf(YHandCards[checkingCard].slice(0, -1)) // divde by 4 and add r so every 4 iratTions checks4,5,6,7 card (0indexed)
-              < value.indexOf(YHandCards[targetCard].slice(0, -1))) {
+              <
+              value.indexOf(YHandCards[targetCard].slice(0, -1))) {
               YHandCards.unshift(YHandCards.splice(checkingCard, 1)[0]);
               checkingCard = 0;
-              //console.log(YHandCards);
+              console.log(YHandCards);
               break;
             }
           }
         }
-        YHC4.src = card(YHandCards[0]);
-        YHC1.src = card(YHandCards[1]);
-        YHC2.src = card(YHandCards[2]);
-        YHC3.src = card(YHandCards[3]);
+        YHC1.src = card(YHandCards[0]);
+        YHC2.src = card(YHandCards[1]);
+        YHC3.src = card(YHandCards[2]);
+        YHC4.src = card(YHandCards[3]);
       }
       sortYhand();
       YFC1.src = card(YHandCards[0]); //these 8 lines overide what sortYhand bec this is 
@@ -162,54 +173,80 @@
       YHC2.src = card(YHandCards[5]);
       YHC3.src = card(YHandCards[6]);
       YHC4.src = card(YHandCards[7]);
-      
-          
-      
-      let cardToSwap = "";// keeping track of the lsected card when picking the bottms
+      let cardToSwap = ""; // keeping track of the lsected card when picking the bottms
       let cardToSwapID = "";
-     //   console.log(cardToSwapID);
-      function swap(event){
-         // event.target.style.filter = "brightness(77%)";
-         //    let selectedCard = event.target.src
-          let selectedCard = event.target.src.slice(-6,-4);
-          if(cardToSwap === ""){
-
-            // event.target.src = cardToSwap;
-            event.target.style.filter = "brightness(77%)";
-            cardToSwap = selectedCard;
-            cardToSwapID = document.getElementById(event.target.id);
-          }else{
-            cardToSwapID.style.filter = "brightness(100%)";
-console.log(YHandCards.indexOf(cardToSwap));
-console.log(YHandCards.indexOf(selectedCard));
-cardToSwap = YHandCards.indexOf(cardToSwap);
-selectedCard = YHandCards.indexOf(selectedCard);
-
-[
-    YHandCards[cardToSwap],
-    YHandCards[selectedCard]
-    ] = [
-        YHandCards[selectedCard],
-        YHandCards[cardToSwap]
-        ];
-                             console.log(cardToSwap);
-           cardToSwap = "";
-
-          }
-       //   console.log(cardToSwap);
-               YFC1.src = card(YHandCards[0]); 
-      YFC2.src = card(YHandCards[1]); 
-      YFC3.src = card(YHandCards[2]);
-      YFC4.src = card(YHandCards[3]);
-      YHC1.src = card(YHandCards[4]);
-      YHC2.src = card(YHandCards[5]);
-      YHC3.src = card(YHandCards[6]);
-      YHC4.src = card(YHandCards[7]);
-          console.log(YHandCards);
+      //   console.log(cardToSwapID);
+      function swap(event) {
+        // event.target.style.filter = "brightness(77%)";
+        //    let selectedCard = event.target.src
+        let selectedCard = event.target.src.slice(-6, -4);
+        if (selectedCard.includes("r")) { // must be a joker 
+          selectedCard = event.target.src.slice(-10, -4);
+        }
+        if (selectedCard.includes("0")) { // must be a 10
+        selectedCard = event.target.src.slice(-7, -4);
+        }
+        if (cardToSwap === "") {
+          // event.target.src = cardToSwap;
+          event.target.style.filter = "brightness(77%)";
+          cardToSwap = selectedCard;
+          cardToSwapID = document.getElementById(event.target.id);
+          startG.hidden = true;
+        } else { //already chosen
+          cardToSwapID.style.filter = "brightness(100%)";
+          console.log(cardToSwap);
+          console.log(selectedCard);
+          cardToSwap = YHandCards.indexOf(cardToSwap);
+          selectedCard = YHandCards.indexOf(selectedCard);
+          [
+            YHandCards[cardToSwap],
+            YHandCards[selectedCard]
+          ] = [
+            YHandCards[selectedCard],
+            YHandCards[cardToSwap]
+          ];
+          console.log(cardToSwap);
+          cardToSwap = "";
+          startG.hidden = false;
+        }
+        //   console.log(cardToSwap);
+        YFC1.src = card(YHandCards[0]);
+        YFC2.src = card(YHandCards[1]);
+        YFC3.src = card(YHandCards[2]);
+        YFC4.src = card(YHandCards[3]);
+        YHC1.src = card(YHandCards[4]);
+        YHC2.src = card(YHandCards[5]);
+        YHC3.src = card(YHandCards[6]);
+        YHC4.src = card(YHandCards[7]);
+        console.log(YHandCards);
       }
       YC.forEach((clickedCard) => {
-          clickedCard.addEventListener("click",swap);
+        clickedCard.addEventListener("click", swap);
       })
+     // let start = false;
+      startG.addEventListener("click", () => {
+        YC.forEach((clickedCard) => { //disable swapping
+          clickedCard.removeEventListener("click", swap);
+        }) 
+        startG.hidden = true;
+        YfloorCards[0] = YHandCards.shift();
+        YfloorCards[1] = YHandCards.shift();
+        YfloorCards[2] = YHandCards.shift();
+        YfloorCards[3] = YHandCards.shift();
+        console.log(YHandCards);
+  YFC1.src = card(YfloorCards[0]);
+        YFC2.src = card(YfloorCards[1]);
+        YFC3.src = card(YfloorCards[2]);
+        YFC4.src = card(YfloorCards[3]);
+start();
+      })
+       function start(){
+   sortYhand();    
+   
+          
+      }
+      
     </script>
   </body>
+
 </html>
