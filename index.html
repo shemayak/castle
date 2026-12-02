@@ -58,10 +58,11 @@
       }
 
       #startG {
+          min-height:  3vh;
         width: 20vw;
         position: absolute;
-        top: 50vh;
-        left: calc(50vw - (20vw / 2));
+        top: 30vh;
+        left: calc(25vw - (20vw / 2));
       }
     </style>
     <script type="module">
@@ -179,16 +180,18 @@
       function swap(event) {
         // event.target.style.filter = "brightness(77%)";
         //    let selectedCard = event.target.src
-        let selectedCard = event.target.src.slice(-6, -4);
-        if (selectedCard.includes("r")) { // must be a joker 
+        console.log(event.target.src);
+        let selectedCard = event.target.src.slice(71, -4);
+    /*
+    if (selectedCard.includes("r")) { // must be a joker 
           selectedCard = event.target.src.slice(-10, -4);
         }
         if (selectedCard.includes("0")) { // must be a 10
         selectedCard = event.target.src.slice(-7, -4);
-        }
+        */
         if (cardToSwap === "") {
           // event.target.src = cardToSwap;
-          event.target.style.filter = "brightness(77%)";
+          event.target.style.filter = "brightness(70%)";
           cardToSwap = selectedCard;
           cardToSwapID = document.getElementById(event.target.id);
           startG.hidden = true;
@@ -240,10 +243,30 @@
         YFC4.src = card(YfloorCards[3]);
 start();
       })
+      let cardToPlace = "";
+      let cardtoPlaceID;
+     function place (event){
+event = event.target;
+if(cardToPlace === ""){
+cardToPlace = event.src.slice(71,-4);
+cardtoPlaceID = document.getElementById(event.id);
+event.style.filter = "brightness(70%)";
+console.log(cardToPlace);
+}else{
+
+    cardtoPlaceID.style.filter =  "brightness(100%)";
+    YHandCards.splice(YHandCards.indexOf(cardToPlace),1);// take of from hand
+    YHandCards.push(deck.shift());
+    sortYhand();
+        cardToPlace = "";
+}
+     }
        function start(){
    sortYhand();    
    
-          
+                        YHC.forEach((clickedCard) => { 
+          clickedCard.addEventListener("click",place);
+        })   
       }
       
     </script>
