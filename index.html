@@ -17,13 +17,13 @@
     </div>
     <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="discardPile">
     <div id="allYC">
-      <div id="YfloorC">
+      <div id="YFloorC">
         <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="YFC1" class="YFC">
         <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="YFC2" class="YFC">
         <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="YFC3" class="YFC">
         <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="YFC4" class="YFC">
       </div>
-      <div id="YhandC">
+      <div id="YHandC">
         <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="YHC1" class="YHC">
         <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="YHC2" class="YHC">
         <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="YHC3" class="YHC">
@@ -32,11 +32,11 @@
     </div>
     <button id="startG">start game</button>
     <button id="placeButton" hidden>place</button>
-     <button id="pickUpDeck" hidden>pick up deck</button>
+    <button id="pickUpPile" hidden>pick up pile</button>
     <style>
       #allOC,
       #allYC {
-        overflow-x: auto;
+        /*  overflow-x: auto;*/
         white-space: nowrap;
       }
 
@@ -46,6 +46,12 @@
       .YHC {
         width: 12.5vw;
         max-height: 15vh;
+      }
+
+      #YHandC {
+        overflow-x: auto;
+        max-height: 100vh;
+        max-width: 100vw;
       }
 
       #allYC {
@@ -59,19 +65,30 @@
         left: calc(50vw - (12.5vw / 2));
       }
 
-      #startG ,#placeButton{
-          min-height:  3vh;
+      #startG,
+      #placeButton,
+      #pickUpPile {
+        min-height: 3vh;
         width: 20vw;
         position: absolute;
         top: 30vh;
-        left: calc(25vw - (20vw / 2));
       }
-      
+
+      #startG,
+      #placeButton {
+        left: calc(25vw - (20vw / 2));
+        /* left of discard pile */
+      }
+
+      #pickUpPile {
+        right: calc(25vw - (20vw / 2));
+        /* rigth of dicard pile*/
+      }
     </style>
     <script type="module">
       import shuffle from 'https://esm.sh/lodash.shuffle';
 
-      function card( cardName = "card-back") {
+      function card(cardName = "card-back") {
         return `https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/${cardName}.svg?${loadTime}`;
       }
       const OFC1 = document.querySelector("#OFC1"); // capital O is oponent Y for yours ,F for floor ,
@@ -91,27 +108,28 @@
       const YHC = document.querySelectorAll(".YHC");
       const startG = document.querySelector("#startG");
       const allCards = document.querySelectorAll(".YHC, .YFC, .OFC, #discardPile");
-            const discardPile = document.querySelector("#discardPile");
-            const placeButton = document.querySelector("#placeButton");
-
-
-      let deck = ["2H", "3H", "4H", "5H", "6H", "7H", "8H", "9H", "10H", "JH", "QH", "KH", "AH", "2S", "3S", "4S", "5S", "6S", "7S", "8S", "9S", "10S", "JS", "QS", "KS", "AS", "2C", "3C", "4C", "5C", "6C", "7C", "8C", "9C", "10C", "JC", "QC", "KC", "AC", "2D", "3D", "4D", "5D", "6D", "7D", "8D", "9D", "10D", "JD", "QD", "KD", "AD", "Joker1", "Joker2"];
- let loadTime = 0;
-  allCards.forEach((e) => {
-
-
-e.addEventListener("error", () => {
-    console.log("hi"); 
-    alert("hi");
-  loadTime = (loadTime + 1) %10;  
-  if(loadTime !== 0){
-e.src = `${e.src.slice(0,-1)}${loadTime}`
-      
-  }
-})
-  });
-  
-
+      const discardPile = document.querySelector("#discardPile");
+      const placeButton = document.querySelector("#placeButton");
+      const pickUpPile = document.querySelector("#pickUpPile");
+      const YHandC = document.querySelector("#YHandC");
+      let deck = ["2H", "3H", "4H", "5H", "6H", "7H", "8H", "9H", "10H", "JH", "QH", "KH", "AH", "2S", "3S", "4S", "5S", "6S", "7S", "8S", "9S", "10S", "JS", "QS", "KS", "AS", "2C", "3C", "4C", "5C", "6C", "7C", "8C", "9C", "10C", "JC", "QC", "KC", "AC", "2D", "3D", "4D", "5D", "6D", "7D", "8D", "9D", "10D", "JD", "QD", "KD", "AD", /*"Joker1", "Joker2" needs to be put back*/ ];
+      let discardDeck = [];
+      let topCard; //the card thtas on top of the idscard pile
+      //i just need 3 so the fisrt card can always be placed
+      let loadTime = 0;
+      allCards.forEach((e) => {
+        e.addEventListener("error", () => {
+          console.log("error");
+          //  alert("error");
+          loadTime = (loadTime + 1) % 10;
+          if (loadTime !== 0) {
+            //e.src = `${e.src.slice(0,-1)}${loadTime}`
+          } else {
+            location.reload();
+            // alert("error");
+          }
+        })
+      });
       let value = [ // the vlaues/ how good  of the cards the more vlaue lower index
         "Joker", "10", "7", "2", "A", "K", "Q", "J", "9", "8", "6", "5", "4", "3"
       ];
@@ -122,24 +140,26 @@ e.src = `${e.src.slice(0,-1)}${loadTime}`
       for (let i = 0; i < 8; i++) {
         OHandCards[i] = deck.shift(); // oponent picking from deck
       }
-      console.log(OHandCards);
+      //console.log(OHandCards);
       for (let i = 0; i < 4; i++) {
         Obottoms[i] = deck.shift(); // oponent picking from deck
       }
-      
-       // sort the openets cards 
-       for (let checkingCard = 0; checkingCard < 8; checkingCard++) { // the card im seeeing should be placed b/f the target card
-        for (let targetCard = 0; targetCard < checkingCard; targetCard++) { //the card. that im making sure isnt in a higher postion then checkingCard
-          if (value.indexOf(OHandCards[checkingCard].slice(0, -1)) // divde by 4 and add r so every 4 iratTions checks4,5,6,7 card (0indexed)
-            <
-            value.indexOf(OHandCards[targetCard].slice(0, -1))) {
-            OHandCards.unshift(OHandCards.splice(checkingCard, 1)[0]);
-            checkingCard = 0;
-            //console.log(OHandCards);
-            break;
-          } else {}
+      // sort the openets cards 
+      function sortOhand() {
+        for (let checkingCard = 0; checkingCard < 8; checkingCard++) { // the card im seeeing should be placed b/f the target card
+          for (let targetCard = 0; targetCard < checkingCard; targetCard++) { //the card. that im making sure isnt in a higher postion then checkingCard
+            if (value.indexOf(OHandCards[checkingCard].slice(0, -1)) // divde by 4 and add r so every 4 iratTions checks4,5,6,7 card (0indexed)
+              <
+              value.indexOf(OHandCards[targetCard].slice(0, -1))) {
+              OHandCards.unshift(OHandCards.splice(checkingCard, 1)[0]);
+              checkingCard = 0;
+              //console.log(OHandCards);
+              break;
+            }
+          }
         }
       }
+      sortOhand();
       let bestCard = [OHandCards.shift(), OHandCards.shift(),
         OHandCards.shift(), OHandCards.shift()
       ];
@@ -155,7 +175,8 @@ e.src = `${e.src.slice(0,-1)}${loadTime}`
       for (let i = 0; i < 4; i++) {
         Ybottoms[i] = deck.shift(); // oponent picking from deck
       }
- let YfloorCards= [];
+      let YfloorCards = [];
+
       function sortYhand() {
         for (let checkingCard = 0; checkingCard < YHandCards.length; checkingCard++) { // the card im seeeing should be placed b/f the target card
           for (let targetCard = 0; targetCard < checkingCard; targetCard++) { //the card. that im making sure isnt in a higher postion then checkingCard
@@ -164,15 +185,20 @@ e.src = `${e.src.slice(0,-1)}${loadTime}`
               value.indexOf(YHandCards[targetCard].slice(0, -1))) {
               YHandCards.unshift(YHandCards.splice(checkingCard, 1)[0]);
               checkingCard = 0;
-              console.log(YHandCards);
+              //  console.log(YHandCards);
               break;
             }
           }
         }
-        YHC1.src = card(YHandCards[0]);
-        YHC2.src = card(YHandCards[1]);
-        YHC3.src = card(YHandCards[2]);
-        YHC4.src = card(YHandCards[3]);
+        YHC.forEach((element, index) => {
+          element.src = card(YHandCards[index]);
+          //  alert(topCard.slice(0,1))
+          //  element.style.filter = "brightness(45%)" ;
+        })
+        //  YHC1.src = card(YHandCards[0]);
+        //  YHC2.src = card(YHandCards[1]);
+        //  YHC3.src = card(YHandCards[2]);
+        //  YHC4.src = card(YHandCards[3]);
       }
       sortYhand();
       YFC1.src = card(YHandCards[0]); //these 8 lines overide what sortYhand bec this is 
@@ -191,13 +217,13 @@ e.src = `${e.src.slice(0,-1)}${loadTime}`
         //    let selectedCard = event.target.src
         console.log(event.target.src);
         let selectedCard = event.target.src.slice(71, -6);
-    /*
-    if (selectedCard.includes("r")) { // must be a joker 
-          selectedCard = event.target.src.slice(-10, -4);
-        }
-        if (selectedCard.includes("0")) { // must be a 10
-        selectedCard = event.target.src.slice(-7, -4);
-        */
+        /*
+        if (selectedCard.includes("r")) { // must be a joker 
+              selectedCard = event.target.src.slice(-10, -4);
+            }
+            if (selectedCard.includes("0")) { // must be a 10
+            selectedCard = event.target.src.slice(-7, -4);
+            */
         if (cardToSwap === "") {
           // event.target.src = cardToSwap;
           event.target.style.filter = "brightness(70%)";
@@ -206,8 +232,8 @@ e.src = `${e.src.slice(0,-1)}${loadTime}`
           startG.hidden = true;
         } else { //already chosen
           cardToSwapID.style.filter = "brightness(100%)";
-          console.log(cardToSwap);
-          console.log(selectedCard);
+          //console.log(cardToSwap);
+          // console.log(selectedCard);
           cardToSwap = YHandCards.indexOf(cardToSwap);
           selectedCard = YHandCards.indexOf(selectedCard);
           [
@@ -217,7 +243,7 @@ e.src = `${e.src.slice(0,-1)}${loadTime}`
             YHandCards[selectedCard],
             YHandCards[cardToSwap]
           ];
-          console.log(cardToSwap);
+          //console.log(cardToSwap);
           cardToSwap = "";
           startG.hidden = false;
         }
@@ -230,67 +256,113 @@ e.src = `${e.src.slice(0,-1)}${loadTime}`
         YHC2.src = card(YHandCards[5]);
         YHC3.src = card(YHandCards[6]);
         YHC4.src = card(YHandCards[7]);
-        console.log(YHandCards);
+        //console.log(YHandCards);
       }
+      let PlaceableC = [true, true, true, true]; //which hand cards cant be placed 
+      function disallowNonPlaceable() {
+        //.  console.log("yep")
+        if (discardDeck.length !== 0) { //no card placed yet on the discard pile
+          topCard = value.indexOf(discardDeck[0].slice(0, -1));
+        } else {
+          topCard = 14; //the worst is 13 (listed from best to worst)
+        }
+        // console.log(topCard);
+        YHC.forEach((element, index) => {
+          let AnalyzingCard = value.indexOf(YHandCards[index].slice(0, -1));
+          if (AnalyzingCard < 4) {
+            AnalyzingCard = 0; // a joker,2,7,10 which can be place ontop of any card
+          }
+          // console.log(AnalyzingCard);
+          //  console.log("ok");
+          //(topCard !==  value.indexOf("7") || AnalyzingCard value.indexOf("7")) ){
+          let IsplacementAllowed;
+          if (topCard >= AnalyzingCard) { // the card is placeable
+            IsplacementAllowed = true;
+          } else if ((topCard === value.indexOf("7"))) { //if its not seven and less then six 
+            if (AnalyzingCard >= value.indexOf("6")) {
+              IsplacementAllowed = true;
+            } else { //    bec when a player places a seven the Oppenet maut place lower the. seven
+              IsplacementAllowed = false;
+            }
+          } else if (topCard < 4) {
+            IsplacementAllowed = true;
+          } else {
+            IsplacementAllowed = false;
+          }
+          if (IsplacementAllowed === false) {
+            element.style.filter = "brightness(50%)";
+            PlaceableC[index] = false;
+          } else { // the card is placeable
+            element.style.filter = "brightness(100%)";
+            PlaceableC[index] = true;
+          }
+          // console.log(PlaceableC);
+        });
+      }
+      disallowNonPlaceable();
       YC.forEach((clickedCard) => {
         clickedCard.addEventListener("click", swap);
       })
-     // let start = false;
+      // let start = false;
       startG.addEventListener("click", () => {
         YC.forEach((clickedCard) => { //disable swapping
           clickedCard.removeEventListener("click", swap);
-        }) 
+        })
         startG.hidden = true;
         YfloorCards[0] = YHandCards.shift();
         YfloorCards[1] = YHandCards.shift();
         YfloorCards[2] = YHandCards.shift();
         YfloorCards[3] = YHandCards.shift();
         console.log(YHandCards);
-  YFC1.src = card(YfloorCards[0]);
+        YFC1.src = card(YfloorCards[0]);
         YFC2.src = card(YfloorCards[1]);
         YFC3.src = card(YfloorCards[2]);
         YFC4.src = card(YfloorCards[3]);
-start();
+        start();
       })
       let cardToPlace = "";
       let cardtoPlaceID;
-     function place (event){
-event = event.target;
-if(cardToPlace === ""){
-cardToPlace = event.src.slice(71,-6);
-cardtoPlaceID = document.getElementById(event.id);
-event.style.filter = "brightness(70%)";
-console.log(cardToPlace);
-placeButton.hidden = false;//selcted a card so show a palce button 
-}else{
-    
-      
-                cardtoPlaceID.style.filter =  "brightness(100%)";
-                placeButton.hidden = true;
-               cardToPlace = "";
-}
-     }
-       function start(){
-   sortYhand();    
-   
-                        YHC.forEach((clickedCard) => { 
-          clickedCard.addEventListener("click",place);
-        })  
-        
-        
-        placeButton.addEventListener("click", () => {//make clickable
-                cardtoPlaceID.style.filter =  "brightness(100%)";//unselect the selcted hand
-                    discardPile.src = card(cardToPlace);
-    YHandCards.splice(YHandCards.indexOf(cardToPlace),1);// take of from hand
 
-    YHandCards.push(deck.shift());
-    sortYhand();
-        cardToPlace = "";
-        placeButton.hidden = true;
-            
+      function place(event) {
+        console.log(event.target.id);
+        if (!PlaceableC[event.target.id.slice(3) - 1]) {
+          return;
+        }
+        event = event.target;
+        if (cardToPlace !== "") {
+          cardtoPlaceID.style.filter = "brightness(100%)";
+        }
+        cardToPlace = event.src.slice(71, -6);
+        cardtoPlaceID = document.getElementById(event.id);
+        event.style.filter = "brightness(70%)";
+        //console.log(cardToPlace);
+        placeButton.hidden = false; //selcted a card so show a palce button 
+      }
+
+      function start() {
+        sortYhand();
+        YHC.forEach((clickedCard) => {
+          clickedCard.addEventListener("click", place);
+        })
+        pickUpPile.hidden = false;
+        placeButton.addEventListener("click", (e) => { //make clickable
+          cardtoPlaceID.style.filter = "brightness(100%)"; //unselect the selcted hand
+          discardDeck.unshift(cardToPlace);
+          console.log(discardDeck);
+          discardPile.src = card(cardToPlace);
+          YHandCards.splice(YHandCards.indexOf(cardToPlace), 1); // take of from hand the the selcted card
+          //let newHC = document.createElement("img");
+          //newHC.classList.add("YHC");
+          //newHC.id = ;
+          //newHC.setAttribute("src",card(discardDeck[0]));
+          //YHandC.append(newHC);
+          YHandCards.push(deck.shift());
+          sortYhand();
+          cardToPlace = "";
+          placeButton.hidden = true;
+          disallowNonPlaceable();
         })
       }
-      
     </script>
   </body>
 
