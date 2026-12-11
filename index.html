@@ -33,15 +33,14 @@
     <button id="startG">start game</button>
     <button id="placeButton" hidden>place</button>
     <button id="pickUpPile" hidden>pick up pile</button>
-      <button id="finish" hidden>finish turn</button>
+    <button id="finish" hidden>finish turn</button>
     <style>
       #allOC,
       #allYC {
-          font-size:0 ;/*remove the atou made space*/
-          
+        font-size: 0;
+        /*remove the atou made space*/
         /*  overflow-x: auto;*/
         white-space: nowrap;
-        
       }
 
       .OFC,
@@ -50,7 +49,8 @@
       .YHC {
         width: 12.5vw;
         max-height: 15vh;
-        margin: 0.5vw;/*add space bettwen images*/
+        margin: 0.5vw;
+        /*add space bettwen images*/
       }
 
       #YHandC {
@@ -72,8 +72,7 @@
 
       #startG,
       #placeButton,
-      #pickUpPile
-      {
+      #pickUpPile {
         min-height: 3vh;
         width: 20vw;
         position: absolute;
@@ -81,18 +80,19 @@
       }
 
       #startG,
-      #placeButton{
+      #placeButton {
         left: calc(25vw - (20vw / 2));
         /* left of discard pile */
       }
-#finish{
-      min-height: 3vh;
+
+      #finish {
+        min-height: 3vh;
         width: 20vw;
         position: absolute;
-     top: 50vh;
-     left: calc(50vw - (20vw / 2));
-    
-}
+        top: 50vh;
+        left: calc(50vw - (20vw / 2));
+      }
+
       #pickUpPile {
         right: calc(25vw - (20vw / 2));
         /* rigth of dicard pile*/
@@ -134,10 +134,9 @@
         e.addEventListener("error", () => {
           console.log("error");
           //  alert("error");
-          
           loadTime = (loadTime + 1) % 10;
           if (loadTime !== 0) {
-          //  e.src = e.src
+            //  e.src = e.src
           } else {
             location.reload();
             // alert("error");
@@ -191,11 +190,10 @@
       }
       let YfloorCards = [];
 
-      function sortYhand( actualyShow = true) {
+      function sortYhand(actualyShow = true) {
         for (let checkingCard = 0; checkingCard < YHandCards.length; checkingCard++) { // the card im seeeing should be placed b/f the target card
           for (let targetCard = 0; targetCard < checkingCard; targetCard++) { //the card. that im making sure isnt in a higher postion then checkingCard
-            if (value.indexOf(YHandCards[checkingCard].slice(0, -1)) 
-              <
+            if (value.indexOf(YHandCards[checkingCard].slice(0, -1)) <
               value.indexOf(YHandCards[targetCard].slice(0, -1))) {
               YHandCards.unshift(YHandCards.splice(checkingCard, 1)[0]);
               checkingCard = 0;
@@ -204,18 +202,19 @@
             }
           }
         }
-        if(actualyShow){
-        YHC.forEach((element, index) => {
-          element.src = card(YHandCards[index]);
-          //  alert(topCard.slice(0,1))
-          //  element.style.filter = "brightness(45%)" ;
-        })}
+        if (actualyShow) {
+          YHC.forEach((element, index) => {
+            element.src = card(YHandCards[index]);
+            //  alert(topCard.slice(0,1))
+            //  element.style.filter = "brightness(45%)" ;
+          })
+        }
         //  YHC1.src = card(YHandCards[0]);
         //  YHC2.src = card(YHandCards[1]);
         //  YHC3.src = card(YHandCards[2]);
         //  YHC4.src = card(YHandCards[3]);
       }
-     sortYhand(false);
+      sortYhand(false);
       YFC1.src = card(YHandCards[0]); //these 8 lines overide what sortYhand bec this is 
       YFC2.src = card(YHandCards[1]); // is just for begging of game
       YFC3.src = card(YHandCards[2]);
@@ -229,10 +228,8 @@
       //   console.log(cardToSwapID);
       function swap(event) {
         // event.target.style.filter = "brightness(77%)";
-     
         console.log(event.target.src);
         let selectedCard = event.target.src.slice(71, -6);
-       
         if (cardToSwap === "") {
           // event.target.src = cardToSwap;
           event.target.style.filter = "brightness(70%)";
@@ -281,8 +278,6 @@
           if (AnalyzingCard < 4) {
             AnalyzingCard = 0; // a joker,2,7,10 which can be place ontop of any card
           }
-        
-
           let IsplacementAllowed;
           if (topCard >= AnalyzingCard) { // the card is placeable
             IsplacementAllowed = true;
@@ -356,55 +351,53 @@
         placeButton.addEventListener("click", (e) => { //make clickable
           cardtoPlaceID.style.filter = "brightness(100%)"; //unselect the selcted hand
           discardDeck.unshift(cardToPlace);
+          if (cardToPlace.includes("10")) {
+            discardDeck.length = 0;
+          }
           console.log(discardDeck);
           discardPile.src = card(cardToPlace);
-               if(YHandCards.length < 5){//if he he didnt puck up the pile so has 4+ cards 
-        
-          YHandCards.push(deck.shift());
-               }else{
-                   console.log(YHC.length);
-                   YHC[YHC.length - 1].remove();
-                   YHC = document.querySelectorAll(".YHC");
-                     console.log(YHC.length);
-                  //YHC[YHC.length].remove();  
-                   
-                    
-               }
+          if (YHandCards.length < 5) { //if he he didnt puck up the pile so has 4+ cards 
+            YHandCards.push(deck.shift());
+          } else {
+            console.log(YHC.length);
+            YHC[YHC.length - 1].remove();
+            YHC = document.querySelectorAll(".YHC");
+            console.log(YHC.length);
+            //YHC[YHC.length].remove();  
+          }
           YHandCards.splice(YHandCards.indexOf(cardToPlace), 1); // take of from hand the the selcted card
-//YHandCards.push(deck.shift());
+          //YHandCards.push(deck.shift());
           sortYhand();
           cardToPlace = "";
           placeButton.hidden = true;
           disallowNonPlaceable();
         });
-        pickUpPile.addEventListener("click",() => {
-            console.log(YHandCards)
-            for(let i = YHandCards.length + 1;discardDeck.length !== 0 ;i++){
-                YHandCards.push(discardDeck[0]);
-                     let newHC = document.createElement("img");
-          newHC.className = "YHC";
-          newHC.id = `YHC${i}`;
-          newHC.setAttribute("src",card(discardDeck[0]));
-          YHandC.append(newHC);
-          console.log();
-                discardDeck.shift();
-            }
-          
-            YHC = document.querySelectorAll(".YHC");
-            YHC.forEach((clickedCard) => {
-          clickedCard.addEventListener("click",place);
-           
-        })
-         disallowNonPlaceable();
-           // YHandCards.push(...discardDeck);
-               //let newHC = document.createElement("img");
-          
-            console.log(YHandCards)
-            sortYhand();
+        pickUpPile.addEventListener("click", () => {
+          console.log(YHandCards);
+          if (discardDeck.length === 0) {
+            return;
+          }
+          for (let i = YHandCards.length + 1; discardDeck.length !== 0; i++) {
+            YHandCards.push(discardDeck[0]);
+            let newHC = document.createElement("img"); //crate a new hand card
+            newHC.className = "YHC";
+            newHC.id = `YHC${i}`;
+            newHC.setAttribute("src", card(discardDeck[0]));
+            YHandC.append(newHC);
+            console.log();
+            discardDeck.shift(); //delelt the romvode element
+          }
+          YHC = document.querySelectorAll(".YHC");
+          YHC.forEach((clickedCard) => {
+            clickedCard.addEventListener("click", place);
+          })
+          disallowNonPlaceable();
+          // YHandCards.push(...discardDeck);
+          //let newHC = document.createElement("img");
+          console.log(YHandCards)
+          sortYhand();
         });
       }
-   
-      
     </script>
   </body>
 
