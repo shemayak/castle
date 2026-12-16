@@ -5,12 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>castle-the card game</title>
+    
+    
   </head>
 
   <body>
     <!--the next links are the link fro the back card img-->
     <div id="allOC">
-      <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg?" alt="card" id="OFC1" class=" OFC">
+      <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="OFC1" class=" OFC">
       <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="OFC2" class=" OFC">
       <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="OFC3" class=" OFC">
       <img src="https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/card-back.svg" alt="card" id="OFC4" class=" OFC">
@@ -99,7 +101,7 @@
       }
     </style>
     <script type="module">
-      import shuffle from 'https://esm.sh/lodash.shuffle';
+       import shuffle from 'https://esm.sh/lodash.shuffle';
 
       function card(cardName = "card-back") {
         return `https://cdn.jsdelivr.net/gh/shemayak/castle@refs/heads/main/_cards-svg/${cardName}.svg?${loadTime}`;
@@ -134,13 +136,14 @@
         e.addEventListener("error", () => {
           console.log("error");
           //  alert("error");
+          /*
           loadTime = (loadTime + 1) % 10;
           if (loadTime !== 0) {
-            //  e.src = e.src
+            e.src = `${e.src.split("?")[0]}?${loadTime}`;
           } else {
             location.reload();
             // alert("error");
-          }
+          }*/
         })
       });
       let value = [ // the vlaues/ how good  of the cards the more vlaue lower index
@@ -355,7 +358,20 @@
             discardDeck.length = 0;
           }
           console.log(discardDeck);
-          discardPile.src = card(cardToPlace);
+         
+      /* todo make sure to add this code 
+      discardPile.src = card(cardToPlace);
+           if( YHandCards.some((e) => { 
+              return  e.includes(cardToPlace.slice(0,-1)) && 
+             e !== cardToPlace;
+            }) ){
+                
+                                alert("double");
+            }
+                */
+
+                
+            
           if (YHandCards.length < 5) { //if he he didnt puck up the pile so has 4+ cards 
             YHandCards.push(deck.shift());
           } else {
@@ -368,6 +384,9 @@
           YHandCards.splice(YHandCards.indexOf(cardToPlace), 1); // take of from hand the the selcted card
           //YHandCards.push(deck.shift());
           sortYhand();
+          
+          
+          
           cardToPlace = "";
           placeButton.hidden = true;
           disallowNonPlaceable();
