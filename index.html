@@ -165,8 +165,7 @@
         for (let checkingCard = 0; checkingCard < 8; checkingCard++) { // the card im seeeing should be placed b/f the target card
           for (let targetCard = 0; targetCard < checkingCard; targetCard++) { //the card. that im making sure isnt in a higher postion then checkingCard
             if (value.indexOf(OHandCards[checkingCard].slice(0, -1)) // divde by 4 and add r so every 4 iratTions checks4,5,6,7 card (0indexed)
-              <
-              value.indexOf(OHandCards[targetCard].slice(0, -1))) {
+              < value.indexOf(OHandCards[targetCard].slice(0, -1))) {
               OHandCards.unshift(OHandCards.splice(checkingCard, 1)[0]);
               checkingCard = 0;
               //console.log(OHandCards);
@@ -196,8 +195,7 @@
       function sortYhand(actualyShow = true) {
         for (let checkingCard = 0; checkingCard < YHandCards.length; checkingCard++) { // the card im seeeing should be placed b/f the target card
           for (let targetCard = 0; targetCard < checkingCard; targetCard++) { //the card. that im making sure isnt in a higher postion then checkingCard
-            if (value.indexOf(YHandCards[checkingCard].slice(0, -1)) <
-              value.indexOf(YHandCards[targetCard].slice(0, -1))) {
+            if (value.indexOf(YHandCards[checkingCard].slice(0, -1)) < value.indexOf(YHandCards[targetCard].slice(0, -1))) {
               YHandCards.unshift(YHandCards.splice(checkingCard, 1)[0]);
               checkingCard = 0;
               //  console.log(YHandCards);
@@ -358,20 +356,17 @@
             discardDeck.length = 0;
           }
           console.log(discardDeck);
-         
-      /* todo make sure to add this code 
-      discardPile.src = card(cardToPlace);
-           if( YHandCards.some((e) => { 
-              return  e.includes(cardToPlace.slice(0,-1)) && 
-             e !== cardToPlace;
-            }) ){
-                
-                                alert("double");
-            }
-                */
+          discardPile.src = card(cardToPlace);
+          /* todo make sure to add this code 
 
-                
-            
+               if( YHandCards.some((e) => { 
+                  return  e.includes(cardToPlace.slice(0,-1)) && 
+                 e !== cardToPlace;
+                }) ){
+                    
+                                    alert("double");
+                }
+                    */
           if (YHandCards.length < 5) { //if he he didnt puck up the pile so has 4+ cards 
             YHandCards.push(deck.shift());
           } else {
@@ -383,10 +378,8 @@
           }
           YHandCards.splice(YHandCards.indexOf(cardToPlace), 1); // take of from hand the the selcted card
           //YHandCards.push(deck.shift());
+          AI();
           sortYhand();
-          
-          
-          
           cardToPlace = "";
           placeButton.hidden = true;
           disallowNonPlaceable();
@@ -410,14 +403,57 @@
           YHC.forEach((clickedCard) => {
             clickedCard.addEventListener("click", place);
           })
-          disallowNonPlaceable();
+          AI();
           // YHandCards.push(...discardDeck);
           //let newHC = document.createElement("img");
-          console.log(YHandCards)
+          console.log(YHandCards);
           sortYhand();
+          //  AI();
+          disallowNonPlaceable();
         });
       }
+
+      function AI() { 
+          //we want to find the worst card that i can place legaly
+       /* console.log("ai logic now");
+        console.log(OHandCards, "OHandCards");
+    
+        let worstOCard = OHandCards[0]; //N is a plceholder card its not a real card 
+        if (discardDeck.length === 0) {
+          topCard = 14;
+        } else {
+          topCard = value.indexOf(discardDeck[0].slice(0,-1));
+        }
+        console.log(topCard,"topCard");
+        
+        for (let i = 0; i < OHandCards.length; i++) { //anylize all the cards
+          //if the anylizign card is wort then the currnet worst
+          console.log(OHandCards[i],"ohandcards[i]");
+          console.log(value.indexOf(OHandCards[i].slice(0, -1)),"value")
+          if (value.indexOf(OHandCards[i].slice(0, -1)) >= value.indexOf(worstOCard.slice(0, -1))) {
+            if (value.indexOf(worstOCard.slice(0, -1)) < 4) {//is a spechil card
+              worstOCard = OHandCards[i]; //change the current card to worst
+            }
+            if (value.indexOf(OHandCards[i].slice(0, -1)) <= topCard) {//check to see if placeable 
+              worstOCard = OHandCards[i];
+            }
+          }
+          console.log(i);
+          console.log(worstOCard, "worstOCard");
+        }
+
+    if (value.indexOf(worstOCard.slice(0, -1)) <= topCard) {//if no cards can be placed.
+              console.warn("non placeable");
+            }
+        discardPile.src = card(worstOCard);
+        discardDeck.unshift(worstOCard);
+        console.log(discardPile, discardPile.src);
+        OHandCards.splice(OHandCards.indexOf(worstOCard), 1);
+        OHandCards.push(deck.shift());
+        
+      */
+      } 
+      
     </script>
   </body>
-
 </html>
